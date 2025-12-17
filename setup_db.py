@@ -3,18 +3,18 @@ import shutil
 from reportlab.pdfgen import canvas
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings  # <--- MUDANÇA AQUI
+from langchain_huggingface import HuggingFaceEmbeddings 
 from langchain_chroma import Chroma
 from dotenv import load_dotenv
 
-# Carrega ambiente
+
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
-# Configuração
+
 CHROMA_PATH = "./chroma_db"
 SAMPLE_DIR = "./articles_source"
 
-# Modelo de Embeddings Gratuito (Roda no seu PC)
+
 embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 MOCK_ARTICLES = [
@@ -45,7 +45,7 @@ def create_mock_pdfs():
     return files
 
 def ingest():
-    # Limpa banco antigo para evitar erro de dimensão
+
     if os.path.exists(CHROMA_PATH):
         print("🧹 Limpando banco de dados antigo...")
         shutil.rmtree(CHROMA_PATH)
@@ -68,7 +68,7 @@ def ingest():
     splits = text_splitter.split_documents(documents)
     
     print("--- 3. Salvando no Vector Store (Local/Free) ---")
-    # Usa o modelo local HuggingFace
+    # huggingface para embeddings
     Chroma.from_documents(
         documents=splits,
         embedding=embedding_model,

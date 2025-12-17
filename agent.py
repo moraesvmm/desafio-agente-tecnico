@@ -3,21 +3,19 @@ import sys
 from typing import TypedDict, List
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
-# --- CORREÇÃO AQUI: Importando direto do Pydantic ---
 from pydantic import BaseModel, Field
-# ----------------------------------------------------
 from langgraph.graph import StateGraph, END
 from dotenv import load_dotenv
 
 caminho_script = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(caminho_script, '.env'))
 
-# Verificação de segurança
+
 if not os.getenv("GROQ_API_KEY"):
     print("❌ ERRO: Chave GROQ_API_KEY não encontrada no .env")
     sys.exit(1)
 
-# Importação do MCP
+
 sys.path.append(caminho_script)
 try:
     from mcp_server import search_articles, get_article_content
@@ -25,10 +23,10 @@ except ImportError:
     print("❌ Erro ao importar mcp_server.py")
     sys.exit(1)
 
-# --- Configuração do LLM Gratuito (Groq) ---
+# conf grok
 llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
 
-# --- Schemas ---
+
 class ArticleExtraction(BaseModel):
     problem: str = Field(alias="what problem does the artcle propose to solve?")
     steps: List[str] = Field(alias="step by step on how to solve it")
@@ -41,7 +39,7 @@ class AgentState(TypedDict):
     extraction_json: dict
     review: str
 
-# --- Nós do Agente ---
+# agente
 
 def classify_node(state: AgentState):
     print("--- 🧠 Agente: Classificando (via Groq) ---")
@@ -83,7 +81,7 @@ def reviewer_node(state: AgentState):
     })
     return {"review": result.content}
 
-# --- Grafo ---
+
 workflow = StateGraph(AgentState)
 workflow.add_node("classify", classify_node)
 workflow.add_node("retrieve", context_retrieval_node)

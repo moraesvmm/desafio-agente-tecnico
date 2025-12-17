@@ -1,12 +1,12 @@
 from mcp.server.fastmcp import FastMCP
 from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings # <--- MUDANÇA AQUI
+from langchain_huggingface import HuggingFaceEmbeddings 
 from dotenv import load_dotenv
 import os
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
-# Inicializa DB com modelo Gratuito
+
 embedding = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 db = Chroma(persist_directory="./chroma_db", embedding_function=embedding)
 

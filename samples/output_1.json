@@ -1,0 +1,8 @@
+{
+  "what problem does the artcle propose to solve?": "decoherence time in standard qubits",
+  "step by step on how to solve it": [
+    "We cooled the system to 15 millikelvin",
+    "applied a new pulse sequence"
+  ],
+  "conclusion": "The stability increased by 40%, proving the viability of hybrid gates"
+}
